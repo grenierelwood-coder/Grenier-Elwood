@@ -1,0 +1,5 @@
+{
+  "cleanUrls": true,
+  "buildCommand": "node publier-grenier.mjs",
+  "outputDirectory": "dist"
+}
