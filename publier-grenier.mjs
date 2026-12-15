@@ -9,7 +9,7 @@ const temp = await mkdtemp(join(root, '.grenier-build-'));
 const production = process.env.VERCEL_ENV === 'production';
 const origin = 'https://www.legrenierdelwood.com';
 const urls = [];
-const publicFolders = new Set(['audio', 'images', 'concerts', 'blog']);
+const publicFolders = new Set(['audio', 'images', 'concerts', 'blog', 'albums']);
 async function copyPages(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const source = join(dir, entry.name);
@@ -36,15 +36,16 @@ async function copyPages(dir) {
     if (path !== 'mentions-legales.html' && !/href=["'][^"']*mentions-legales(?:\.html)?["']/i.test(html)) {
       html = html.replace(/<\/footer>/i, '<a href="' + legal + '">Mentions légales</a></footer>');
     }
+    if (production) html = html.replace(/href="((?:\.\.\/)?[a-z0-9\/-]+)\.html(#[^"]*)?"/g, (_,path,hash='')=>'href="'+new URL(path.replace(/(?:^|\/)index$/, '/'),url).pathname+hash+'"');
     await writeFile(dest,html);
-    urls.push(url);
+    urls.push({url,images:[...new Set(Array.from(html.matchAll(/<img[^>]+src="(?:\.\.\/)?(images\/[^"]+)"/g), m=>m[1]))]});
   }
 }
 try {
   await copyPages(root);
   if (production) {
-    const entries = urls.sort().map(url => '  <url><loc>' + url + '</loc></url>');
-    await writeFile(join(temp,'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...entries,'</urlset>'].join('\n'));
+    const entries = urls.sort((a,b)=>a.url.localeCompare(b.url)).map(({url,images}) => '<url><loc>'+url+'</loc>'+images.map(img=>'<image:image><image:loc>'+origin+'/'+img+'</image:loc></image:image>').join('')+'</url>');
+    await writeFile(join(temp,'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...entries,'</urlset>'].join('\n'));
   }
   await writeFile(join(temp,'robots.txt'), 'User-agent: *\nAllow: /\n' + (production ? 'Sitemap: ' + origin + '/sitemap.xml\n' : ''));
   await rm(output,{recursive:true,force:true});
