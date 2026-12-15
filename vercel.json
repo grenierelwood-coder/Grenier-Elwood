@@ -1,5 +1,42 @@
 {
   "cleanUrls": true,
   "buildCommand": "node publier-grenier.mjs",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/lieu",
+      "destination": "https://www.latelierdelwood.com/lieu",
+      "permanent": true
+    },
+    {
+      "source": "/experience",
+      "destination": "https://www.latelierdelwood.com/experience",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "https://www.latelierdelwood.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/tarifs",
+      "destination": "https://www.latelierdelwood.com/tarifs",
+      "permanent": true
+    },
+    {
+      "source": "/cgv",
+      "destination": "https://www.latelierdelwood.com/cgv",
+      "permanent": true
+    },
+    {
+      "source": "/entreprises",
+      "destination": "https://www.latelierdelwood.com/entreprises",
+      "permanent": true
+    },
+    {
+      "source": "/presse",
+      "destination": "/artiste#presse",
+      "permanent": true
+    }
+  ]
 }
