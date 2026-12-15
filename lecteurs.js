@@ -2,7 +2,7 @@ const fichiers = new Set(window.mediasDisponibles);
 for (const slot of document.querySelectorAll("[data-audio]")) {
   const src = "audio/" + slot.dataset.audio + ".mp3";
   if (!fichiers.has(src)) {
-    slot.textContent = "Extrait MP3 à venir";
+    slot.hidden = true;
     continue;
   }
   const player = document.createElement("audio");
