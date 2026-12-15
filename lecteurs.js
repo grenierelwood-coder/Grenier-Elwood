@@ -38,7 +38,7 @@ document.addEventListener("play", event => {
 
 const deck=document.createElement('dialog');
 deck.setAttribute('aria-label','Écouter sur Apple Music');
-deck.innerHTML='<form method="dialog"><button aria-label="Fermer le lecteur">×</button></form><p class="label">Apple Music</p><h2></h2><div></div><a target="_blank" rel="noopener noreferrer">Ouvrir sur Apple Music ↗</a>';
+deck.innerHTML='<form method="dialog"><button aria-label="Fermer le lecteur">×</button></form><p class="label">Apple Music</p><h2></h2><div></div><a target="_blank" rel="noopener noreferrer">Ouvrir sur Apple Music</a>';
 document.body.append(deck);
 deck.onclose=()=>deck.querySelector('div').replaceChildren();
 for(const link of document.querySelectorAll('a.play')){
@@ -55,4 +55,18 @@ for(const link of document.querySelectorAll('a.play')){
   deck.querySelector('a').href=link.href;
   deck.showModal();
  });
+}
+
+for(const group of document.querySelectorAll('main .chips')){
+ const keys=[...group.querySelectorAll('a')];
+ const sections=keys.map(a=>document.getElementById(a.hash.split('!').pop().replace(/^#/,'')));
+ if(sections.every(Boolean)){
+  const refresh=()=>keys.forEach((key,i)=>{
+   const marked=location.hash.split('!').pop().replace(/^#/,'')===sections[i].id;
+   key.classList.toggle('active',marked);
+   if(marked)key.setAttribute('aria-current','location');else key.removeAttribute('aria-current');
+  });
+  refresh();
+  if(location.protocol!=='file:')window.addEventListener('hashchange',refresh);
+ }
 }
