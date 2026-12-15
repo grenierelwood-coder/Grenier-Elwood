@@ -283,3 +283,23 @@ main .jumps a{padding:7px 3px;font-size:clamp(.65rem,3vw,.86rem)}
 @media(max-width:400px){.singles a.play{font-size:.76rem;padding:6px;gap:4px}.singles a.play:after{width:16px}.hero a.play:after{width:26px}.hero a.play{font-size:.94rem}.tracklist li{gap:5px}.tracklist img{width:33px;height:33px}}
 .records strong:after,.entry h3 a:after{content:'';display:inline-block;width:.32em;height:.32em;border:solid #a56330;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 0 .15em .5em}
 @media(max-width:420px){.studio .listen h2{font-size:.57rem;letter-spacing:.11em}}
+/* Le Trégor • tirages et plaque de studio */
+.maker{flex-basis:100%;display:flex;align-items:center;gap:22px;border-bottom:1px solid #cbb99b;padding:0 0 1.4rem;color:#524437;font:italic 1.14rem Georgia,serif}
+.brass{display:inline-flex;align-items:center;gap:15px;text-align:center;padding:11px 12px;color:#33250f;font:800 1.07rem/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.13em;background:repeating-linear-gradient(#fff2 0 1px,transparent 1px 3px),linear-gradient(115deg,#ab753e,#ebc481 22%,#fff0c1 45%,#c19154 80%,#eac58b);border:1px solid #694923;border-radius:4px;box-shadow:inset 0 0 0 2px #ffecad,inset 0 0 0 3px #8e6533,0 3px 4px #27180445;text-shadow:0 1px #fff9}
+.brass:before,.brass:after{content:'';width:8px;height:8px;border-radius:50%;background:linear-gradient(130deg,#d9bc86 40%,#4c391f 42% 56%,#ceb17e 58%);box-shadow:0 0 0 1px #634420,0 1px 2px #412713}
+.brass:after{transform:rotate(85deg)}footer .brass:hover{color:#181610;filter:brightness(1.09)}
+.coast{display:grid;grid-template-columns:1fr 47%;align-items:center;gap:5%;background:radial-gradient(ellipse at top right,#325962,transparent 65%),#102d33;color:#fff4df;padding:5%;border-block:3px double #dbac76;scroll-margin:20px}
+.coast .label{margin-top:0;color:#ffbe97}.coast h2{margin:.22em 0;color:#ffebc5}.coast p:not(.label){font:1.15rem/1.53 Georgia,serif}
+.prints{position:relative;aspect-ratio:1.23}
+.prints a{position:absolute;width:66%;left:3%;top:3%;transform:rotate(-7deg);box-shadow:0 6px 20px #0006;transition:transform .23s}
+.prints a+a{width:53%;left:auto;top:auto;bottom:2%;right:3%;transform:rotate(7deg)}
+.prints a:is(:hover,:focus-visible){z-index:1;transform:rotate(0) scale(1.04)}
+.prints img{display:block;width:100%;height:auto}
+.story .roots{margin-top:1rem}
+.water{margin:2rem auto;max-width:390px;text-align:center;clear:both}
+.water img{width:100%;box-shadow:0 6px 16px #281c1633}
+.water figcaption,#sous-le-ciel small{font:italic 1rem/1.4 Georgia,serif;color:#754030}
+#sous-le-ciel,#runan{scroll-margin:25px}
+.roots a,.group p a{font-weight:bold}
+@media(max-width:850px){.coast{grid-template-columns:1fr;padding:7%;gap:24px}.prints{width:min(97%,390px);margin:auto}.coast p:not(.label){font-size:1.04rem}.maker{flex-direction:column;text-align:center;gap:15px}.tide{padding-block:1rem}}
+@media(prefers-reduced-motion:reduce){.prints a{transition:none}}
